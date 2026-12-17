@@ -1,12 +1,17 @@
 
-# ==================================================
+# ==========================================================
 # PROFESSIONAL CALCULATOR
 # Main Application
-# ==================================================
+# ==========================================================
+
+from addition import add
+from substraction import subtract
+from multiplication import multiply
+from division import divide
 
 
 def display_menu():
-    """Display the calculator menu."""
+    """Display the available calculator operations."""
 
     print("\n================================")
     print("      PROFESSIONAL CALCULATOR")
@@ -19,12 +24,55 @@ def display_menu():
     print("================================")
 
 
+def get_number(prompt):
+    """Get a valid numeric input from the user."""
+
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+
 def main():
-    """Main application entry point."""
+    """Control and run the calculator application."""
 
     print("Welcome to the Professional Calculator!")
 
-    display_menu()
+    while True:
+
+        display_menu()
+
+        choice = input("Select an operation (1-5): ").strip()
+
+        if choice == "5":
+            print("Thank you for using the calculator!")
+            break
+
+        if choice not in {"1", "2", "3", "4"}:
+            print("Invalid selection. Please try again.")
+            continue
+
+        a = get_number("Enter first number: ")
+        b = get_number("Enter second number: ")
+
+        try:
+            if choice == "1":
+                result = add(a, b)
+
+            elif choice == "2":
+                result = subtract(a, b)
+
+            elif choice == "3":
+                result = multiply(a, b)
+
+            else:
+                result = divide(a, b)
+
+            print(f"\nResult: {result:g}")
+
+        except ValueError as error:
+            print(f"\nError: {error}")
 
 
 if __name__ == "__main__":
